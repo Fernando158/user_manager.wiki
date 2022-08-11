@@ -45,7 +45,7 @@ Una vez iniciado tu entorno vitual, descarga las librerias ejecutando el archivo
 Se deben pasar un json con los siguientes parametros:
 ```json
 {
-     "username":"",
+    "username":"",
     "first_name":"",
     "last_name": "",
     "email": "",
@@ -55,33 +55,38 @@ Se deben pasar un json con los siguientes parametros:
 ```
 
 Retornara un json:
+```json
 {
     "user": {
         "username": ""
     }
 }
- 
+```
 - loggin de usuario:
 
 * http://127.0.0.1:8000/users/login/
 Parámetros a enviar:
+```json
 {
     "username":"",
     "password":""
 }
-
+```
 Retorna:
+```json
 {
     "user": {
         "username": ""
     },
     "jwt": ""
 }
+```
 Nota: Esta consulta devuelve un jwt.
 
 http://127.0.0.1:8000/operation_logs/
 
 Retorna un json con todos los registros del usuario:
+```json
 {
     "id": {
         "api": "http://localhost:8000/users/login/",
@@ -90,17 +95,19 @@ Retorna un json con todos los registros del usuario:
         "fecha": "11/08/2022 14:32:16"
     }
 }
-
+```
 http://127.0.0.1:8000/diff_days/
 
 Parámetros a enviar:
+```json
 {
     "fecha_inicio": "11/09/2021",
     "fecha_fin": "10/10/2021"
 }
-
+```
 Retorna:
+```json
 {
     "diferencia_dias": 29
 }
-
+```
