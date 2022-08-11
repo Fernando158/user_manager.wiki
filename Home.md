@@ -18,7 +18,7 @@ Ejemplo para Windows:
 
 * Activar entorno virtual:
 
-`./user_manager/Scripts/activate`
+`./venv/Scripts/activate`
 
 Una vez iniciado tu entorno vitual, descarga las librerias ejecutando el archivo requirements.txt
 
