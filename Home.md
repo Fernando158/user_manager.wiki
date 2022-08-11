@@ -43,14 +43,14 @@ Una vez iniciado tu entorno vitual, descarga las librerias ejecutando el archivo
 * http://127.0.0.1:8000/users/signup/
 
 Se deben pasar un json con los siguientes parametros:
-`{`
-    `"username":"",`
-    `"first_name":"",`
-    `"last_name": "",`
-    `"email": "",`
-    `"password": "",`
-    `"password_confirmation": ""`
-`}`
+> {
+>     "username":"",
+>     "first_name":"",
+>     "last_name": "",
+>     "email": "",
+>     "password": "",
+>     "password_confirmation": ""
+> }
 
 Retornara un json:
 {
