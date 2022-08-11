@@ -24,24 +24,79 @@ Una vez iniciado tu entorno vitual, descarga las librerias ejecutando el archivo
 
 `pip install -r requirements.txt`
 
-* Luego de instalar las librerias necesarias podemos encender el servidor:
+* Procedemos a realizar las migraciones con el comando:
+`python manage.py makemigrations user_manager`
+`python manage.py migrate`
 
-`python manage.py `
+* Luego de hacer la migracion de la bd podemos encender el servidor:
+
+`python manage.py runserver`
 
  Una vez ejecutado el comando nos vamos al navegador y podemos empezar a probar.
 
 # Ejemplos:
 
-1. Endpoint donde se ingrese una patente y este retorne el ID asociado a la patente.
+1. Endpoint para registrar un usuario.
 
-* http://127.0.0.1:8000/patente/{patente}
+* http://127.0.0.1:8000/users/signup/
 
-Consulta de ejemplo:
-* http://127.0.0.1:8000/patente/AAAA000
+Se deben pasar un json con los siguientes parametros:
+{
+    "username":"",
+    "first_name":"",
+    "last_name": "",
+    "email": "",
+    "password": "",
+    "password_confirmation": ""
+}
 
-2. Endpoint donde se ingrese el ID y este retorne la patente.
+Retornara un json:
+{
+    "user": {
+        "username": ""
+    }
+}
+ 
+- loggin de usuario:
 
-* http://127.0.0.1:8000/patente/{patente_id}
+* http://127.0.0.1:8000/users/login/
+Parámetros a enviar:
+{
+    "username":"",
+    "password":""
+}
 
-Consulta de ejemplo:
-* http://127.0.0.1:8000/patente_id/1
+Retorna:
+{
+    "user": {
+        "username": ""
+    },
+    "jwt": ""
+}
+Nota: Esta consulta devuelve un jwt.
+
+http://127.0.0.1:8000/operation_logs/
+
+Retorna un json con todos los registros del usuario:
+{
+    "id": {
+        "api": "http://localhost:8000/users/login/",
+        "metodo": "POST",
+        "status_code": 201,
+        "fecha": "11/08/2022 14:32:16"
+    }
+}
+
+http://127.0.0.1:8000/diff_days/
+
+Parámetros a enviar:
+{
+    "fecha_inicio": "11/09/2021",
+    "fecha_fin": "10/10/2021"
+}
+
+Retorna:
+{
+    "diferencia_dias": 29
+}
+
