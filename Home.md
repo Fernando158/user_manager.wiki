@@ -25,7 +25,9 @@ Una vez iniciado tu entorno vitual, descarga las librerias ejecutando el archivo
 `pip install -r requirements.txt`
 
 * Procedemos a realizar las migraciones con el comando:
+
 `python manage.py makemigrations user_manager`
+
 `python manage.py migrate`
 
 * Luego de hacer la migracion de la bd podemos encender el servidor:
